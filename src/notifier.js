@@ -21,8 +21,10 @@ async function notifyLog(detail) {
   console.log(TITLE);
   console.log(messageFrom(detail));
   console.log('Detail:', JSON.stringify(detail, null, 2));
-  console.log('NOTIFIER=log is a no-op ring. Configure a real notifier to');
-  console.log('ring your phone (see README: assistant-relay | ntfy | webhook | command).');
+  if (config.notifier === 'log') {
+    console.log('NOTIFIER=log only prints — it does not reach your phone.');
+    console.log('Set NOTIFIER=ntfy (default) to get a push on Android.');
+  }
   console.log('===============================================\n');
 }
 

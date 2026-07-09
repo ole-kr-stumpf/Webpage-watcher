@@ -31,8 +31,10 @@ export const config = {
   // (Useful if you might miss the first ring. Off by default to avoid spam.)
   repeatAlert: bool(process.env.REPEAT_ALERT, false),
 
-  // Notifier selection: log | ntfy | webhook | command | assistant-relay
-  notifier: (process.env.NOTIFIER || 'log').toLowerCase(),
+  // Notifier selection: ntfy | webhook | command | assistant-relay | log
+  // Default is ntfy: install the free ntfy Android app, subscribe to the topic
+  // below, and you get a loud push (sound + vibrate) with zero other setup.
+  notifier: (process.env.NOTIFIER || 'ntfy').toLowerCase(),
 
   // The Google account whose Android device should ring (documentation/context).
   googleAccount: process.env.GOOGLE_ACCOUNT || 'ole.kr.stumpf@gmail.com',
@@ -42,7 +44,9 @@ export const config = {
   // ntfy.sh (or self-hosted ntfy) push
   ntfy: {
     server: process.env.NTFY_SERVER || 'https://ntfy.sh',
-    topic: process.env.NTFY_TOPIC || '',
+    // Pre-generated private topic so it works out of the box. Subscribe to
+    // exactly this topic in the ntfy app. Override with NTFY_TOPIC if you like.
+    topic: process.env.NTFY_TOPIC || 'fotballfesten-otgxgslhrrq56ii',
     priority: process.env.NTFY_PRIORITY || 'max',
   },
 
