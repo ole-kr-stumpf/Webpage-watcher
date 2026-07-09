@@ -1,0 +1,22 @@
+{
+  "name": "fotballfesten-ticket-watcher",
+  "version": "1.0.0",
+  "description": "Watches the Fotballfesten Frognerstadion page for when the 'Billetter kommer snart' link disappears/changes (tickets released) and rings your Android phone via Google.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node src/cli-check.js",
+    "test-alert": "node src/cli-test-alert.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "node-cron": "^3.0.3"
+  },
+  "license": "MIT"
+}
